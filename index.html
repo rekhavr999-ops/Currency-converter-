@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter</title>
+  <meta name="description" content="Convert between more than 150 world currencies using live exchange rates.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Currency converter</h1>
+    <p class="status" id="status" aria-live="polite">Loading rates…</p>
+  </header>
+
+  <main class="layout">
+    <section class="converter" aria-labelledby="convLabel">
+      <h2 id="convLabel" class="visually-hidden">Converter</h2>
+
+      <label for="amount" class="label">Amount</label>
+      <input id="amount" class="amount" type="text" inputmode="decimal" value="100" autocomplete="off" aria-describedby="error">
+      <p id="error" class="error" role="alert" hidden>Enter a number, for example 250 or 12.50.</p>
+
+      <div class="pair">
+        <div class="field">
+          <label for="from" class="label">From</label>
+          <select id="from"></select>
+        </div>
+        <button id="swap" class="swap" type="button" aria-label="Swap currencies">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="field">
+          <label for="to" class="label">To</label>
+          <select id="to"></select>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="result-from" id="resultFrom"></p>
+        <p class="result-value" id="resultValue">–</p>
+        <p class="result-rate" id="rateLine"></p>
+      </div>
+    </section>
+
+    <aside class="board" aria-labelledby="boardTitle">
+      <h2 id="boardTitle">1 <span id="boardBase">USD</span> buys</h2>
+      <ul id="boardList" class="board-list"></ul>
+      <p class="hint">Select a row to convert into that currency.</p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Rates from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>, refreshed daily. For information only, not for trading.</p>
+  </footer>
+  <noscript><p class="foot">This converter needs JavaScript turned on.</p></noscript>
+</body>
+</html>
